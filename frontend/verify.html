@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Verify Email</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #07080d;
+            --bg-glass: rgba(18, 22, 32, 0.78);
+            --bg-input: rgba(7, 8, 13, 0.6);
+            --accent: #10b981;
+            --accent-strong: #14f1a2;
+            --cyan: #22d3ee;
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.14);
+            --text-primary: #f8fafc;
+            --text-secondary: #b6c2d2;
+            --text-muted: #758195;
+            --border: rgba(148, 163, 184, 0.18);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+            --radius: 18px;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.18), transparent 28%),
+                radial-gradient(circle at 82% 4%, rgba(34, 211, 238, 0.14), transparent 24%),
+                linear-gradient(135deg, #07080d 0%, #0d1118 48%, #090b11 100%);
+            color: var(--text-primary);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .verify-card {
+            position: relative;
+            width: min(460px, 100%);
+            overflow: hidden;
+            padding: 42px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-glass);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+            text-align: center;
+            animation: rise 0.45s ease both;
+        }
+
+        .verify-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(20, 241, 162, 0.14), transparent 42%, rgba(34, 211, 238, 0.1));
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 18px;
+            justify-items: center;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent-strong), var(--cyan));
+            color: #03110c;
+            font-weight: 900;
+            box-shadow: 0 16px 34px rgba(16, 185, 129, 0.25);
+        }
+
+        .status-icon {
+            width: 86px;
+            height: 86px;
+            margin-top: 4px;
+            border-radius: 24px;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+            font-weight: 900;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .status-icon.loading {
+            background: rgba(34, 211, 238, 0.12);
+            color: #9ee7f4;
+        }
+
+        .status-icon.success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #8cf3c6;
+            transform: scale(1.03);
+        }
+
+        .status-icon.error {
+            background: var(--danger-soft);
+            color: #fca5a5;
+            transform: scale(1.03);
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.15;
+            letter-spacing: 0;
+        }
+
+        .message {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 15px;
+            min-height: 48px;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            color: #03110c;
+            background: linear-gradient(135deg, var(--accent-strong), var(--cyan));
+            font-size: 15px;
+            font-weight: 850;
+            text-decoration: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+            box-shadow: 0 16px 34px rgba(16, 185, 129, 0.2);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn.show {
+            display: inline-flex;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .btn.error {
+            color: var(--text-primary);
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(239, 68, 68, 0.34);
+            box-shadow: none;
+        }
+
+        .redirect-note {
+            color: var(--text-muted);
+            font-size: 13px;
+            min-height: 20px;
+        }
+
+        .spinner {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 3px solid rgba(255, 255, 255, 0.12);
+            border-top-color: var(--accent-strong);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .verify-card {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .status-icon {
+                width: 74px;
+                height: 74px;
+                border-radius: 20px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="verify-card">
+        <div class="content">
+            <div class="brand-mark">NX</div>
+            <div class="status-icon loading" id="statusIcon">
+                <span class="spinner" id="spinner"></span>
+            </div>
+            <h1 id="title">Verifying your email</h1>
+            <p class="message" id="message">Please wait while NexShare validates your verification link.</p>
+            <a href="login.html" class="btn" id="actionBtn">Go to Login</a>
+            <p class="redirect-note" id="redirectNote"></p>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusIcon = document.getElementById('statusIcon');
+            const spinner = document.getElementById('spinner');
+            const title = document.getElementById('title');
+            const message = document.getElementById('message');
+            const actionBtn = document.getElementById('actionBtn');
+            const redirectNote = document.getElementById('redirectNote');
+            const token = new URLSearchParams(window.location.search).get('token');
+
+            verifyEmail(token);
+
+            async function verifyEmail(verifyToken) {
+                if (!verifyToken) {
+                    showError('Invalid verification link. No token was provided.');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE}/verify?token=${encodeURIComponent(verifyToken)}`, {
+                        headers: { Accept: 'application/json' }
+                    });
+                    const data = await response.json().catch(() => ({}));
+
+                    if (!response.ok) {
+                        throw new Error(data.detail || 'Verification failed. The link may be invalid or expired.');
+                    }
+
+                    showSuccess();
+                } catch (error) {
+                    showError(error.message || 'Verification failed. Please request a new verification link.');
+                }
+            }
+
+            function showSuccess() {
+                spinner.remove();
+                statusIcon.className = 'status-icon success';
+                statusIcon.textContent = 'OK';
+                title.textContent = 'Email verified successfully';
+                message.textContent = 'Your NexShare account is ready. You can now sign in and start sharing securely.';
+                actionBtn.textContent = 'Go to Login';
+                actionBtn.className = 'btn show';
+                startRedirectCountdown();
+            }
+
+            function showError(errorMessage) {
+                if (spinner.parentNode) spinner.remove();
+                statusIcon.className = 'status-icon error';
+                statusIcon.textContent = '!';
+                title.textContent = 'Verification failed';
+                message.textContent = errorMessage;
+                actionBtn.textContent = 'Back to Login';
+                actionBtn.className = 'btn error show';
+                redirectNote.textContent = '';
+            }
+
+            function startRedirectCountdown() {
+                let seconds = 5;
+                redirectNote.textContent = `Redirecting to login in ${seconds} seconds...`;
+                const timer = setInterval(() => {
+                    seconds -= 1;
+                    redirectNote.textContent = `Redirecting to login in ${seconds} seconds...`;
+                    if (seconds <= 0) {
+                        clearInterval(timer);
+                        window.location.href = 'login.html';
+                    }
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

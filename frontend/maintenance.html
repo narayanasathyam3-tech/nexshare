@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Maintenance</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            color: #f8fafc;
+            background:
+                radial-gradient(circle at 24% 18%, rgba(20, 241, 162, 0.16), transparent 28rem),
+                radial-gradient(circle at 82% 4%, rgba(34, 211, 238, 0.13), transparent 30rem),
+                linear-gradient(135deg, #07080d 0%, #0d1118 52%, #090b11 100%);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow-x: hidden;
+        }
+        .maintenance-card {
+            width: min(620px, 100%);
+            display: grid;
+            gap: 20px;
+            padding: clamp(24px, 5vw, 46px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.76);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(20px);
+            animation: cardIn 420ms ease both;
+        }
+        .maintenance-mark {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            color: #04110c;
+            font-weight: 900;
+            background: linear-gradient(135deg, #14f1a2, #22d3ee);
+            box-shadow: 0 0 0 0 rgba(20, 241, 162, 0.36);
+            animation: pulse 1800ms ease infinite;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 8vw, 58px);
+            line-height: 1;
+            letter-spacing: 0;
+        }
+        p {
+            margin: 0;
+            color: #b6c2d2;
+            font-size: clamp(15px, 2.5vw, 18px);
+            line-height: 1.6;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .status-item {
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 12px;
+            background: rgba(2, 6, 23, 0.32);
+        }
+        .status-item span {
+            display: block;
+            color: #758195;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .status-item strong {
+            display: block;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        button,
+        a {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #f8fafc;
+            background: rgba(15, 23, 42, 0.78);
+            text-decoration: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .primary {
+            color: #04110c;
+            border: 0;
+            background: linear-gradient(135deg, #14f1a2, #22d3ee);
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(20, 241, 162, 0.3); }
+            50% { box-shadow: 0 0 0 14px rgba(20, 241, 162, 0); }
+        }
+        @media (max-width: 560px) {
+            body { padding: 14px; }
+            .status-grid,
+            .actions { grid-template-columns: 1fr; }
+            .actions > * { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="maintenance-card" aria-live="polite">
+        <div class="maintenance-mark" aria-hidden="true">NX</div>
+        <div>
+            <h1>Maintenance in progress</h1>
+            <p id="message">NexShare is temporarily unavailable while the team performs system maintenance.</p>
+        </div>
+        <section class="status-grid" aria-label="Maintenance details">
+            <div class="status-item"><span>Estimated downtime</span><strong id="estimate">A few minutes</strong></div>
+            <div class="status-item"><span>Last updated</span><strong id="updatedAt">Checking...</strong></div>
+        </section>
+        <div class="actions">
+            <button class="primary" id="retryBtn" type="button">Retry connection</button>
+            <a href="login.html">Back to login</a>
+        </div>
+    </main>
+    <script>
+        const API_PORT = window.NEXSHARE_API_PORT || '8000';
+        const API_HOSTNAME = String(window.location.hostname || '').trim().toLowerCase();
+        const API_BASE = API_HOSTNAME.endsWith('trycloudflare.com')
+            ? 'https://apnic-iowa-guide-antibody.trycloudflare.com/api'
+            : (API_HOSTNAME === 'localhost' || API_HOSTNAME === '127.0.0.1' || API_HOSTNAME === '')
+                ? 'http://127.0.0.1:8000/api'
+                : `${window.location.protocol}//${window.location.hostname}:${API_PORT}/api`;
+        console.log("[NexShare API config] Maintenance resolved API base", {
+            apiBase: API_BASE,
+            hostname: window.location.hostname,
+            connectivityStatus: navigator.onLine ? 'browser-online' : 'browser-offline'
+        });
+        const stored = (() => {
+            try { return JSON.parse(sessionStorage.getItem('nexshare_maintenance_state') || '{}'); }
+            catch (_error) { return {}; }
+        })();
+
+        function applyState(state) {
+            if (state.reason) document.getElementById('message').textContent = state.reason;
+            if (state.estimated_downtime) document.getElementById('estimate').textContent = state.estimated_downtime;
+            if (state.updated_at) document.getElementById('updatedAt').textContent = new Date(state.updated_at).toLocaleString();
+        }
+
+        async function checkStatus() {
+            try {
+                const healthUrl = `${API_BASE}/health`;
+                console.log('[NexShare maintenance] Health check URL:', healthUrl);
+                console.log('[NexShare API] Maintenance request', { fetchTarget: `${API_BASE}/maintenance`, hostname: window.location.hostname });
+                const response = await fetch(`${API_BASE}/maintenance`, { cache: 'no-store' });
+                const data = await response.json();
+                const state = data.maintenance || {};
+                applyState(state);
+                if (!state.enabled) window.location.href = 'dashboard.html';
+            } catch (_error) {
+                console.log('[NexShare maintenance] Maintenance check failed', _error);
+                document.getElementById('updatedAt').textContent = `Waiting for ${window.location.hostname}:${API_PORT}`;
+            }
+        }
+
+        applyState(stored);
+        document.getElementById('retryBtn').addEventListener('click', checkStatus);
+        checkStatus();
+    </script>
+</body>
+</html>

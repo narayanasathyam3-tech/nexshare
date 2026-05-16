@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Secure File Sharing Reimagined</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="page-landing">
+    <div class="particles" aria-hidden="true">
+        <span class="particle"></span><span class="particle"></span><span class="particle"></span>
+        <span class="particle"></span><span class="particle"></span><span class="particle"></span>
+    </div>
+
+    <div class="page">
+        <header class="nav">
+            <a class="brand" href="#top" aria-label="NexShare home">
+                <span class="brand-mark">NX</span>
+                <span>NexShare</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#features">Features</a>
+                <a href="#showcase">Showcase</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a class="btn auth-logged-out" href="login.html">Login</a>
+                <a class="btn btn-primary auth-logged-out" href="register.html">Get started</a>
+                <a class="btn btn-primary auth-logged-in" href="dashboard.html" hidden>Open Dashboard</a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="hero-copy-wrap reveal">
+                    <div class="eyebrow">Private cloud collaboration</div>
+                    <h1><span class="gradient-text">Secure file sharing reimagined.</span></h1>
+                    <p class="hero-copy">NexShare gives teams a premium, self-hosted file platform with verified accounts, signed URLs, temporary share links, rich previews, and fast uploads wrapped in a cinematic SaaS experience.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary auth-logged-out" href="register.html">Get started</a>
+                        <a class="btn auth-logged-out" href="#showcase">View demo</a>
+                        <a class="btn btn-primary auth-logged-in" href="dashboard.html" hidden>Open Dashboard</a>
+                    </div>
+                    <div class="trust-row" aria-label="Platform highlights">
+                        <span>Signed URLs</span>
+                        <span>Email verified</span>
+                        <span>Public/private files</span>
+                    </div>
+                </div>
+
+                <div class="hero-stage reveal">
+                    <div class="floating-card one">Revocable links</div>
+                    <div class="floating-card two">Preview without permanent URLs</div>
+                    <div class="floating-card three">100 MB uploads</div>
+                    <div class="dashboard-mock" aria-label="NexShare dashboard mockup">
+                        <div class="mock-top">
+                            <div class="mock-dots"><span></span><span></span><span></span></div>
+                            <div class="eyebrow">Live dashboard</div>
+                        </div>
+                        <div class="mock-body">
+                            <aside class="mock-sidebar">
+                                <div class="mock-nav-line"></div>
+                                <div class="mock-nav-line"></div>
+                                <div class="mock-nav-line"></div>
+                            </aside>
+                            <div class="mock-panel">
+                                <div class="mock-upload">Drag files to upload</div>
+                                <div class="mock-grid">
+                                    <div class="mock-file"><strong>Strategy.pdf</strong><div class="mock-line"></div><span class="eyebrow">PDF Preview</span></div>
+                                    <div class="mock-file"><strong>Launch.mp4</strong><div class="mock-line short"></div><span class="eyebrow">Video</span></div>
+                                    <div class="mock-file"><strong>Vault.json</strong><div class="mock-line"></div><span class="eyebrow">Private</span></div>
+                                    <div class="mock-file"><strong>Audio.mp3</strong><div class="mock-line short"></div><span class="eyebrow">Waveform</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="reveal">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Core features</div>
+                        <h2>Secure sharing, premium previews, and uploads that feel instant.</h2>
+                    </div>
+                    <p class="section-copy">Everything is designed around temporary access, strong authentication, and a dashboard that feels polished without adding framework weight.</p>
+                </div>
+                <div class="grid">
+                    <article class="feature-card"><div class="feature-icon">SH</div><h3>Secure sharing</h3><p>Create revocable share links with optional login requirements and controlled public access.</p></article>
+                    <article class="feature-card"><div class="feature-icon">TL</div><h3>Temporary links</h3><p>Signed preview and download URLs keep files accessible without exposing permanent storage paths.</p></article>
+                    <article class="feature-card"><div class="feature-icon">PV</div><h3>Premium previews</h3><p>Images, PDFs, video, audio, text, and code open in an immersive viewer.</p></article>
+                    <article class="feature-card"><div class="feature-icon">UP</div><h3>Lightning uploads</h3><p>Multi-file upload queue, progress feedback, retry flows, and polished drag-and-drop states.</p></article>
+                    <article class="feature-card"><div class="feature-icon">MD</div><h3>Multi-device access</h3><p>A responsive dashboard works across desktop, tablet, and mobile browsers.</p></article>
+                    <article class="feature-card"><div class="feature-icon">ES</div><h3>Encrypted storage</h3><p>Supabase-backed storage, private buckets, and backend-generated temporary access URLs.</p></article>
+                </div>
+            </section>
+
+            <section id="showcase" class="reveal">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Live product showcase</div>
+                        <h2>Upload, preview, and share in one cinematic workflow.</h2>
+                    </div>
+                    <p class="section-copy">A lightweight interactive showcase highlights how NexShare guides files from upload queue to secure share link.</p>
+                </div>
+                <div class="showcase-shell">
+                    <div class="device-card">
+                        <div class="device-screen">
+                            <div class="mock-top">
+                                <div class="mock-dots"><span></span><span></span><span></span></div>
+                                <div class="eyebrow" id="flowLabel">Upload flow</div>
+                            </div>
+                            <div class="flow-visual" id="flowVisual">Encrypted upload queue</div>
+                        </div>
+                    </div>
+                    <div class="showcase-panel" aria-label="Product flow selector">
+                        <button class="flow-card active" type="button" data-flow="Encrypted upload queue">1. Upload files with live progress</button>
+                        <button class="flow-card" type="button" data-flow="Immersive preview viewer">2. Preview media and documents</button>
+                        <button class="flow-card" type="button" data-flow="Secure share link generated">3. Share temporary signed access</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <div class="grid">
+                    <article class="stat-card"><div class="stat-value" data-count="12800">0</div><p>files shared</p></article>
+                    <article class="stat-card"><div class="stat-value" data-count="94">0</div><p>MB/s upload-ready interface</p></article>
+                    <article class="stat-card"><div class="stat-value" data-count="9999">0</div><p>security uptime target</p></article>
+                    <article class="stat-card"><div class="stat-value" data-count="940">0</div><p>active users</p></article>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Testimonials</div>
+                        <h2>Teams trust NexShare for controlled file access.</h2>
+                    </div>
+                </div>
+                <div class="grid testimonials">
+                    <article class="testimonial-card"><p>"NexShare feels like a private file room with the polish of a funded SaaS product."</p><div class="avatar-row"><span class="avatar">OL</span><strong>Operations Lead</strong></div></article>
+                    <article class="testimonial-card"><p>"Temporary links and rich previews make review workflows dramatically cleaner."</p><div class="avatar-row"><span class="avatar">PM</span><strong>Product Manager</strong></div></article>
+                    <article class="testimonial-card"><p>"We can share files confidently without exposing permanent public storage URLs."</p><div class="avatar-row"><span class="avatar">SA</span><strong>Security Admin</strong></div></article>
+                </div>
+            </section>
+
+            <section id="pricing" class="reveal">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Pricing</div>
+                        <h2>Start simple. Scale into secure team workflows.</h2>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="pricing-card"><div><h3>Free</h3><p>For personal secure file sharing.</p><div class="price">$0</div></div><ul class="pricing-list"><li>Basic uploads</li><li>Private files</li><li>Email verification</li></ul><a class="btn auth-logged-out" href="register.html">Start free</a></article>
+                    <article class="pricing-card featured"><div><h3>Pro</h3><p>For polished sharing workflows.</p><div class="price">$12</div></div><ul class="pricing-list"><li>Temporary links</li><li>Premium previews</li><li>Upload queue</li></ul><a class="btn btn-primary auth-logged-out" href="register.html">Choose Pro</a></article>
+                    <article class="pricing-card"><div><h3>Enterprise</h3><p>For private deployment and control.</p><div class="price">Custom</div></div><ul class="pricing-list"><li>Admin controls</li><li>Audit history</li><li>Storage governance</li></ul><a class="btn" href="login.html">Contact sales</a></article>
+                </div>
+            </section>
+
+            <section id="faq" class="reveal">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">FAQ</div>
+                        <h2>Questions before you upload?</h2>
+                    </div>
+                </div>
+                <div class="faq-list">
+                    <article class="faq-item open"><button class="faq-question" type="button">Does NexShare expose public storage URLs?<span>+</span></button><div class="faq-panel">No. File access is designed around temporary signed preview and download URLs generated by the backend.</div></article>
+                    <article class="faq-item"><button class="faq-question" type="button">Can shared links require login?<span>+</span></button><div class="faq-panel">Yes. Share links can be public or require NexShare authentication depending on the selected settings.</div></article>
+                    <article class="faq-item"><button class="faq-question" type="button">What file previews are supported?<span>+</span></button><div class="faq-panel">Images, PDF, video, audio, text, markdown, JSON, code-like files, and fallback download cards for unsupported types.</div></article>
+                    <article class="faq-item"><button class="faq-question" type="button">Is this still lightweight?<span>+</span></button><div class="faq-panel">Yes. The frontend uses semantic HTML, CSS, and vanilla JavaScript with no React or build step required.</div></article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div>
+                    <h3>NexShare</h3>
+                    <p>Secure file sharing reimagined for modern teams.</p>
+                </div>
+                <div><h4>Product</h4><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#pricing">Pricing</a></div>
+                <div><h4>Access</h4><a class="auth-logged-out" href="login.html">Login</a><a class="auth-logged-out" href="register.html">Register</a><a class="auth-logged-in" href="dashboard.html" hidden>Dashboard</a></div>
+                <div><h4>Social</h4><a href="#top">GitHub</a><a href="#top">LinkedIn</a><a href="#top">X / Twitter</a></div>
+            </div>
+            <div class="copyright">© 2026 NexShare. Built for secure temporary access.</div>
+        </footer>
+    </div>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/resilience.js"></script>
+    <script src="assets/js/landing.js"></script>
+</body>
+</html>

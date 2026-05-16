@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Register</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="page-auth page-register">
+    <div class="register-container">
+        <div class="logo">
+            <div class="logo-icon">NX</div>
+            <h1>NexShare</h1>
+            <p>Create your account</p>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Choose a username" required minlength="3" maxlength="20">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a strong password" required minlength="8">
+                <p class="form-hint">At least 8 chars with uppercase, lowercase, number, and symbol</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone <span class="form-hint">(optional)</span></label>
+                <input type="tel" id="phone" placeholder="10 digit number" pattern="[0-9]{10}">
+            </div>
+            
+            <button type="submit" class="btn-register" id="registerBtn">Create Account</button>
+        </form>
+        
+        <div class="footer-link">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/resilience.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Admin</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="page-admin">
+    <div class="admin-shell" id="adminShell">
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+            <div class="sidebar-brand">
+                <div class="brand-mark">NX</div>
+                <div class="brand-copy">
+                    <strong>NexShare</strong>
+                    <span>Admin Console</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="side-link active" href="#overview" data-section="overview"><span>Overview</span></a>
+                <a class="side-link" href="#users" data-section="users"><span>Users</span></a>
+                <a class="side-link" href="#files" data-section="files"><span>Files</span></a>
+                <a class="side-link" href="#shares" data-section="shares"><span>Shares</span></a>
+                <a class="side-link" href="#activity" data-section="activity"><span>Activity</span></a>
+                <a class="side-link" href="#backups" data-section="backups"><span>Backups</span></a>
+                <a class="side-link" href="#health" data-section="health"><span>Health</span></a>
+                <a class="side-link" href="#settings" data-section="settings"><span>Settings</span></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="ghost-link" href="dashboard.html">User Dashboard</a>
+                <button class="ghost-link danger" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn mobile-menu" id="mobileMenuBtn" type="button" aria-label="Open menu">Menu</button>
+                    <button class="icon-btn collapse-btn" id="collapseBtn" type="button" aria-label="Collapse sidebar">Collapse</button>
+                    <div>
+                        <p class="eyebrow" id="viewEyebrow">Admin dashboard</p>
+                        <h1 id="viewTitle">Overview</h1>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <span>Search</span>
+                        <input id="globalSearch" type="search" placeholder="Search active section">
+                    </div>
+                    <button class="secondary-btn" id="fullHistoryBtn" type="button">Full history</button>
+                    <button class="secondary-btn" id="fileServerBtn" type="button">File server</button>
+                    <button class="secondary-btn" id="exportLogsBtn" type="button">Export logs</button>
+                    <button class="primary-btn" id="refreshBtn" type="button">Refresh</button>
+                </div>
+            </header>
+
+            <section class="admin-view" id="adminView" aria-live="polite">
+                <div class="view-loading">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="adminModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h2 id="modalTitle">Confirm action</h2>
+            <p id="modalMessage"></p>
+            <div class="modal-extra" id="modalExtra"></div>
+            <div class="modal-actions">
+                <button class="secondary-btn" id="modalCancel" type="button">Cancel</button>
+                <button class="danger-btn" id="modalConfirm" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

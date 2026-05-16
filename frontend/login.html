@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Login</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="page-auth page-login">
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">NX</div>
+            <h1>NexShare</h1>
+            <p>Secure file sharing</p>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+
+        <button class="diagnostics-fab" id="diagnosticsFab" type="button" aria-label="Open diagnostics" hidden>Debug</button>
+
+        <section class="connectivity-panel" id="connectivityPanel" aria-live="polite" hidden>
+            <div class="connectivity-head">
+                <div>
+                    <strong>Connection diagnostics</strong>
+                    <span id="connectivityStatus">Ready</span>
+                </div>
+                <button class="connectivity-test-btn" id="connectivityTestBtn" type="button">Test connection</button>
+            </div>
+            <div class="connectivity-grid">
+                <article class="connectivity-card"><span>Connected</span><strong id="diagHealth">-</strong></article>
+                <article class="connectivity-card"><span>API latency</span><strong id="diagLatency">-</strong></article>
+                <article class="connectivity-card wide"><span>API base</span><strong id="diagApiBase">-</strong></article>
+                <article class="connectivity-card"><span>Retry state</span><strong id="diagReason">Idle</strong></article>
+                <article class="connectivity-card"><span>Host</span><strong id="diagHost">-</strong></article>
+                <article class="connectivity-card"><span>Online</span><strong id="diagOnline">-</strong></article>
+            </div>
+            <p class="connectivity-note" id="diagNote">Diagnostics are visible only in debug mode.</p>
+        </section>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            
+            <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+        </form>
+        
+        <div class="footer-link">
+            Don't have an account? <a href="register.html">Create one</a>
+        </div>
+    </div>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/resilience.js"></script>
+</body>
+</html>

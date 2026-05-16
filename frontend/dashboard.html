@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexShare - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="page-dashboard dashboard-shell mobile-sidebar-closed">
+    <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebarDrawer" aria-label="NexShare sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <div class="brand-mark">NX</div>
+                    <div class="brand-text">
+                        <div class="brand-name">NexShare</div>
+                        <div class="brand-subtitle">Secure file manager</div>
+                    </div>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+                    <span class="collapse-icon" aria-hidden="true">‹</span>
+                </button>
+            </div>
+
+            <nav class="side-nav" aria-label="Primary">
+                <a href="dashboard.html" class="side-link active" data-tooltip="Files">
+                    <span class="side-icon">F</span>
+                    <span class="side-label">Files</span>
+                </a>
+                <a href="admin.html" class="side-link" id="adminLink" data-tooltip="Admin" style="display: none;">
+                    <span class="side-icon">A</span>
+                    <span class="side-label">Admin</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+
+            <section class="sidebar-storage" aria-label="Storage status">
+                <div class="storage-top">
+                    <span class="storage-label">Storage</span>
+                    <span class="storage-pill">Secure</span>
+                </div>
+                <div class="storage-meter" aria-hidden="true">
+                    <span></span>
+                </div>
+                <div class="storage-note">Signed URLs and private access controls active.</div>
+            </section>
+
+            <div class="sidebar-panel user-profile-panel">
+                <div class="user-avatar" id="userAvatar" aria-hidden="true">U</div>
+                <div class="user-profile-main">
+                    <div class="panel-label">Signed in</div>
+                    <div class="panel-user" id="currentUser">-</div>
+                    <div class="panel-role" id="currentRole">user</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false"><span aria-hidden="true"></span></button>
+                <div class="topbar-title">
+                    <div class="eyebrow">Dashboard</div>
+                    <h1>Your NexShare library</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-ghost" id="refreshBtn" type="button">Refresh</button>
+                    <button class="btn btn-danger" id="logoutBtn" type="button">Logout</button>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <section class="main-column">
+                    <div class="stats-grid" aria-label="Storage summary">
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Total files</span>
+                                <span class="stat-icon">#</span>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="totalFiles">0</div>
+                                <div class="stat-note" id="visibleFilesNote">0 visible now</div>
+                            </div>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Storage used</span>
+                                <span class="stat-icon">S</span>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="totalStorage">0 B</div>
+                                <div class="stat-note">From loaded files</div>
+                            </div>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Private files</span>
+                                <span class="stat-icon">P</span>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="privateFiles">0</div>
+                                <div class="stat-note" id="publicFilesNote">0 public files</div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <section class="glass-card toolbar">
+                        <div class="toolbar-row">
+                            <input class="field" id="searchInput" type="search" placeholder="Search by filename">
+                            <div class="custom-select" id="visibilityFilter" data-value="all" data-label="All files" aria-label="Filter by visibility">
+                                <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                                    <span class="custom-select-value">All files</span>
+                                    <span class="custom-select-arrow" aria-hidden="true"></span>
+                                </button>
+                                <div class="custom-select-menu" role="listbox" tabindex="-1">
+                                    <button class="custom-select-option active" type="button" role="option" data-value="all" aria-selected="true">All files</button>
+                                    <button class="custom-select-option" type="button" role="option" data-value="public" aria-selected="false">Public only</button>
+                                    <button class="custom-select-option" type="button" role="option" data-value="private" aria-selected="false">Private only</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="glass-card files-panel">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Files</div>
+                                <div class="section-subtitle">Manage uploads, previews, sharing, renames, and secure downloads from one flat library.</div>
+                            </div>
+                            <div class="files-meta" id="filesCount">0 files</div>
+                        </div>
+                        <div id="filesContent">
+                            <div class="loading">
+                                <div class="loading-inner">
+                                    <div class="spinner"></div>
+                                    <div>Loading files</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+
+                <aside class="utility-column">
+                    <section class="glass-card upload-card">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Upload files</div>
+                                <div class="section-subtitle">Queue multiple files up to 100 MB each.</div>
+                            </div>
+                        </div>
+
+                        <div class="dropzone" id="uploadArea" role="button" tabindex="0">
+                            <div>
+                                <div class="dropzone-mark" aria-hidden="true">
+                                    <span class="upload-glyph">↑</span>
+                                </div>
+                                <div class="dropzone-title">Drop files here</div>
+                                <div class="dropzone-text">or click to browse multiple files from your device</div>
+                                <div class="dropzone-meta" aria-label="Upload limits and supported file types">
+                                    <span>PNG JPG PDF TXT MP4 MP3 ZIP DOC XLS PPT</span>
+                                    <span>Max 100 MB each</span>
+                                </div>
+                            </div>
+                        </div>
+                        <input class="file-input" id="fileInput" type="file" multiple>
+
+                        <div class="upload-controls">
+                            <div class="visibility-row">
+                                <div>
+                                    <div class="section-title">Visibility</div>
+                                    <div class="section-subtitle" id="visibilityStatus">Public files are visible to signed-in users.</div>
+                                </div>
+                                <div class="segmented" aria-label="Upload visibility">
+                                    <button class="segment" id="privateBtn" type="button">Private</button>
+                                    <button class="segment active" id="publicBtn" type="button">Public</button>
+                                </div>
+                            </div>
+
+                            <div class="upload-summary" id="uploadSummary">
+                                <span id="queueSummary">No files queued</span>
+                                <span id="queueTotalSize">0 B</span>
+                            </div>
+
+                            <div class="upload-queue" id="uploadQueue">
+                                <div class="queue-empty" id="queueEmpty">
+                                    <div>
+                                        <div class="queue-empty-mark">+</div>
+                                        <div class="empty-title">Queue is empty</div>
+                                        <div class="empty-text">Add files with drag and drop or browse from your device.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="uploadBtn" type="button">Upload queue</button>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="renameModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+            <div class="modal-title" id="renameTitle">Rename file</div>
+            <div class="modal-text" id="renameHelp">Keep the original file extension unchanged.</div>
+            <input class="field" id="renameInput" type="text" autocomplete="off">
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="renameCancelBtn" type="button">Cancel</button>
+                <button class="btn btn-primary" id="renameSaveBtn" type="button">Save name</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="shareModal" aria-hidden="true">
+        <div class="modal share-modal-shell" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+            <div class="share-hero">
+                <div class="share-icon-orb">SH</div>
+                <div>
+                    <div class="modal-kicker">Secure sharing</div>
+                    <div class="modal-title" id="shareTitle">Share file</div>
+                    <div class="modal-text" id="shareHelp">Create temporary links with revocable access.</div>
+                </div>
+            </div>
+
+            <div class="share-file-grid" aria-label="Share preview">
+                <div class="share-file-stat"><span>Filename</span><strong id="shareFileName">-</strong></div>
+                <div class="share-file-stat"><span>Size</span><strong id="shareFileSize">-</strong></div>
+                <div class="share-file-stat"><span>Visibility</span><strong id="shareFileVisibility">-</strong></div>
+                <div class="share-file-stat"><span>Owner</span><strong id="shareFileOwner">-</strong></div>
+                <div class="share-file-stat"><span>Expiry</span><strong id="shareFileExpiry">-</strong></div>
+                <div class="share-file-stat"><span>Status</span><strong id="shareFileStatus">Ready</strong></div>
+            </div>
+
+            <div class="share-config">
+                <div>
+                    <label class="modal-label" id="shareExpiryLabel">Expiry</label>
+                    <div class="custom-select" id="shareExpiry" data-value="60" data-label="Expires in 1 hour" aria-labelledby="shareExpiryLabel">
+                        <button class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="custom-select-value">Expires in 1 hour</span>
+                            <span class="custom-select-arrow" aria-hidden="true"></span>
+                        </button>
+                        <div class="custom-select-menu" role="listbox" tabindex="-1">
+                            <button class="custom-select-option" type="button" role="option" data-value="15" aria-selected="false">Expires in 15 minutes</button>
+                            <button class="custom-select-option active" type="button" role="option" data-value="60" aria-selected="true">Expires in 1 hour</button>
+                            <button class="custom-select-option" type="button" role="option" data-value="1440" aria-selected="false">Expires in 1 day</button>
+                            <button class="custom-select-option" type="button" role="option" data-value="10080" aria-selected="false">Expires in 7 days</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-grid">
+                    <label class="check-row">
+                        <input type="checkbox" id="shareRequireLogin">
+                        <span>Require NexShare login before opening this link</span>
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" id="shareAllowPublic" checked>
+                        <span>Allow public access for anyone with the link until expiry</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="share-create-row">
+                <div class="modal-text">Signed file URLs are still generated securely by the backend.</div>
+                <button class="btn btn-primary" id="shareCreateBtn" type="button">Generate secure link</button>
+            </div>
+
+            <div class="share-list" id="shareList">
+                <div class="modal-text">No share links loaded.</div>
+            </div>
+
+            <div class="modal-actions" style="padding: 0 22px 22px;">
+                <button class="btn btn-ghost" id="shareCloseBtn" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+        <div class="modal preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+            <div class="preview-top">
+                <div class="preview-file-icon" id="previewFileIcon" aria-hidden="true">FILE</div>
+                <div class="preview-title">
+                    <div class="eyebrow">Secure Preview</div>
+                    <div class="preview-name" id="previewTitle">Preview</div>
+                    <div class="preview-meta" id="previewMeta">Temporary signed access</div>
+                </div>
+                <button class="preview-close" id="previewCloseBtn" type="button" aria-label="Close preview">&times;</button>
+            </div>
+            <div class="preview-body" id="previewBody"></div>
+            <div>
+                <div class="preview-info-grid" id="previewInfo"></div>
+                <div class="modal-actions preview-actions">
+                    <button class="btn btn-ghost" id="previewRenameBtn" type="button">Rename</button>
+                    <button class="btn btn-ghost" id="previewShareBtn" type="button">Share</button>
+                    <button class="btn btn-ghost" id="previewDownloadBtn" type="button">Download</button>
+                    <button class="btn btn-primary" id="previewOpenBtn" type="button">Open in new tab</button>
+                    <button class="btn btn-danger" id="previewDeleteBtn" type="button">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="appModal" aria-hidden="true">
+        <div class="modal app-modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle" aria-describedby="appModalText" tabindex="-1">
+            <div class="modal-kicker" id="appModalKicker">NexShare</div>
+            <div class="modal-title" id="appModalTitle">Confirm action</div>
+            <div class="modal-text" id="appModalText">Review this action before continuing.</div>
+            <div class="modal-error" id="appModalError" role="alert"></div>
+            <div id="appModalBody"></div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="appModalCancelBtn" type="button">Cancel</button>
+                <button class="btn btn-primary" id="appModalConfirmBtn" type="button">Continue</button>
+            </div>
+        </div>
+    </div>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/resilience.js"></script>
+    <script src="assets/js/dropdowns.js"></script>
+    <script src="assets/js/modals.js"></script>
+    <script src="assets/js/uploads.js"></script>
+    <script src="assets/js/previews.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
